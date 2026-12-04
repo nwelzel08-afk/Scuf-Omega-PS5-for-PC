@@ -24,7 +24,7 @@ public sealed class ScufBridge : IDisposable
     // --- device identity (this specific SCUF model in PS mode) ---------
     private const int Vid = 0x1B1C;
     private const int Pid = 0x3A27;
-    private const string DeviceFragment = "VID_1B1C&PID_3A29";
+    private const string DeviceFragment = "VID_1B1C&PID_3A27";
 
     // Hide the physical Corsair pad. The game ignores it anyway (wrong VID),
     // so this is defensive. Flip false if hiding ever disturbs the reader.
