@@ -57,8 +57,8 @@ public sealed class ScufBridge : IDisposable
     //                 you whether the pad has sensors at all.
     //   TouchProbe  — which report bytes move while a finger drags, plus the
     //                 X/Y extent decoded from Ds4Raw.IN_TOUCH.
-    private static readonly bool LogMotionProbe = false;
-    private static readonly bool LogTouchProbe = false;
+    private static readonly bool LogMotionProbe = true;
+    private static readonly bool LogTouchProbe = true;
 
     private static readonly Guid HidInterface = new("4D1E55B2-F16F-11CF-88CB-001111000030");
 
