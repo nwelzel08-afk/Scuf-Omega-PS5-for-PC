@@ -28,7 +28,7 @@ public sealed class ScufBridge : IDisposable
 
     // Hide the physical Corsair pad. The game ignores it anyway (wrong VID),
     // so this is defensive. Flip false if hiding ever disturbs the reader.
-    private const bool EnableHidHide = true;
+    private const bool EnableHidHide = false;
 
     // Analog value above which we also assert the digital L2/R2 button bit.
     private const byte TriggerDigitalThreshold = 12;
