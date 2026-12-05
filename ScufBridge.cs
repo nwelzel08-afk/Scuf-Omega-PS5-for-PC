@@ -164,15 +164,31 @@ public sealed class ScufBridge : IDisposable
     }
 
     private HidDevice? FindDevice()
+{
+    try
     {
-        try
+        var list = DeviceList.Local.GetHidDevices()
+            .Where(d => d.VendorID == Vid && d.ProductID == Pid)
+            .ToList();
+
+        _log($"[diagnostic] Found {list.Count} matching HID device(s).");
+
+        foreach (var d in list)
         {
-            var list = DeviceList.Local.GetHidDevices()
-                .Where(d => d.VendorID == Vid && d.ProductID == Pid).ToList();
-            return list.FirstOrDefault(HasGamepadUsage) ?? list.FirstOrDefault(d => SafeLen(d) == 64);
+            _log($"[diagnostic] Path: {d.DevicePath}, " +
+                 $"Input length: {SafeLen(d)}, " +
+                 $"Gamepad usage: {HasGamepadUsage(d)}");
         }
-        catch { return null; }
+
+        return list.FirstOrDefault(HasGamepadUsage)
+            ?? list.FirstOrDefault(d => SafeLen(d) == 64);
     }
+    catch (Exception ex)
+    {
+        _log($"[diagnostic] FindDevice failed: {ex}");
+        return null;
+    }
+}
 
     private void HideDevice()
     {
