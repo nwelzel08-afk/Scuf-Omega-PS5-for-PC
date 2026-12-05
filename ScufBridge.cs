@@ -163,25 +163,24 @@ public sealed class ScufBridge : IDisposable
         // normal exit and crash.
     }
 
-    private HidDevice? FindDevice()
+   private HidDevice? FindDevice()
 {
     try
     {
-        var list = DeviceList.Local.GetHidDevices()
-            .Where(d => d.VendorID == Vid && d.ProductID == Pid)
-            .ToList();
+        var all = DeviceList.Local.GetHidDevices().ToList();
+        var corsair = all.Where(d => d.VendorID == Vid).ToList();
 
-        _log($"[diagnostic] Found {list.Count} matching HID device(s).");
+        _log($"[diagnostic] Total HID devices: {all.Count}; Corsair VID devices: {corsair.Count}");
 
-        foreach (var d in list)
+        foreach (var d in corsair)
         {
-            _log($"[diagnostic] Path: {d.DevicePath}, " +
-                 $"Input length: {SafeLen(d)}, " +
-                 $"Gamepad usage: {HasGamepadUsage(d)}");
+            _log($"[diagnostic] VID={d.VendorID:X4} PID={d.ProductID:X4} " +
+                 $"Path={d.DevicePath} Input length={SafeLen(d)}");
         }
 
-        return list.FirstOrDefault(HasGamepadUsage)
-            ?? list.FirstOrDefault(d => SafeLen(d) == 64);
+        return corsair.FirstOrDefault(d =>
+            d.ProductID == Pid &&
+            (HasGamepadUsage(d) || SafeLen(d) == 64));
     }
     catch (Exception ex)
     {
@@ -189,7 +188,6 @@ public sealed class ScufBridge : IDisposable
         return null;
     }
 }
-
     private void HideDevice()
     {
         if (_hidHide is null) return;
